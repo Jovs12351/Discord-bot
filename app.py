@@ -9,6 +9,7 @@ DISCORD_BOT_TOKEN = 'YOUR_DISCORD_BOT_TOKEN'
 GITHUB_API_URL = 'https://api.github.com/repos/{owner}/{repo}/releases/latest'
 GITHUB_OWNER = 'Jovs12351'
 GITHUB_REPO = 'Discord-bot'
+GITHUB_TOKEN = None
 
 # Bot setup
 intents = discord.Intents.default()
@@ -19,7 +20,7 @@ async def on_ready():
     print(f'Logged in as {bot.user.name}')
     check_latest_release.start()  # Start the task to check for the latest release
 
-@tasks.loop(minute=1)  # Check every hour
+@tasks.loop(minutes=1)  # Check every minute
 async def check_latest_release():
     url = GITHUB_API_URL.format(owner=GITHUB_OWNER, repo=GITHUB_REPO)
     headers = {
